@@ -1,0 +1,67 @@
+import React, { useEffect, useState, useRef } from 'react';
+import { ThemeProvider } from 'styled-components';
+import { useOnClickOutside } from './hooks';
+import { GlobalStyles } from './global';
+import { theme } from './theme';
+import { Burger, Menu } from './components';
+import './App.css';
+import FocusLock from 'react-focus-lock';
+import DatabaseDemo from './components/DatabaseDemo/DatabaseDemo'
+import Home from './components/Home/Home'
+import {
+  HashRouter as Router,
+  Switch,
+  Route,
+} from "react-router-dom";
+
+
+function App() {
+  const [open, setOpen] = useState(false);
+  const node = useRef();
+  const menuId = "main-menu";
+
+  useOnClickOutside(node, () => setOpen(false));
+
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+
+    document.body.style.overflow = '';
+  }, [open]);
+
+  return (
+    <ThemeProvider theme={theme}>
+        <GlobalStyles />
+        <div ref={node} className="app-shell">
+          <FocusLock disabled={!open}>
+            <Burger open={open} setOpen={setOpen} aria-controls={menuId} />
+            <button
+              type="button"
+              className={open ? 'app-backdrop app-backdrop--visible' : 'app-backdrop'}
+              aria-label="Close navigation menu"
+              onClick={() => setOpen(false)}
+            />
+            <Router>
+              <>
+                <Menu open={open} setOpen={setOpen} id={menuId} />
+                <div className={open ? 'app-content app-content--menu-open' : 'app-content'}>
+                  <Switch>
+                    <Route path="/db">
+                      <DatabaseDemo />
+                    </Route>
+                    <Route path="/">
+                      <Home/>
+                    </Route>
+                  </Switch>
+                </div>
+              </>
+            </Router>
+          </FocusLock>
+        </div>
+    </ThemeProvider>
+  );
+}
+
+export default App;

@@ -1,0 +1,35 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.app-content--menu-open {
+  filter: blur(2px) brightness(0.58);
+  transform: scale(0.995);
+  pointer-events: none;
+  user-select: none;
+}
+
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: rgba(3, 10, 20, 0.46);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.app-backdrop--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
